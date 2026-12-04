@@ -1,0 +1,34 @@
+name: トップページを最新記事で更新
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"   # 6時間ごと（日本時間 9:17 / 15:17 / 21:17 / 3:17）
+  workflow_dispatch:          # 手動でも実行できる
+  push:
+    paths:
+      - build.py
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: フィードからページを作る
+        run: python build.py
+      - name: 変わっていたら保存する
+        run: |
+          if git diff --quiet; then
+            echo "変更なし"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          git commit -m "最新記事でトップページを更新"
+          git push
