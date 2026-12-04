@@ -7,6 +7,7 @@ on:
   push:
     paths:
       - build.py
+      - .github/workflows/update.yml
 
 permissions:
   contents: write
@@ -23,12 +24,12 @@ jobs:
         run: python build.py
       - name: 変わっていたら保存する
         run: |
-          if git diff --quiet; then
+          git add index.html
+          if git diff --cached --quiet; then
             echo "変更なし"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          git add index.html
           git commit -m "最新記事でトップページを更新"
           git push
