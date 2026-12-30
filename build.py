@@ -114,6 +114,7 @@ def render(subtitle, entries):
   header h1 {{ margin:0 0 12px; font-size:1.9rem; letter-spacing:.04em; }}
   header p {{ margin:0 auto; max-width:640px; opacity:.92; }}
   header .go {{ display:inline-block; margin-top:22px; background:#fff; color:var(--blue); padding:10px 26px; border-radius:999px; text-decoration:none; font-weight:700; }}
+  header .go.sub {{ margin-left:8px; background:transparent; color:#fff; border:2px solid #fff; padding:8px 24px; }}
   main {{ max-width:1040px; margin:0 auto; padding:32px 18px 48px; }}
   h2 {{ font-size:1.25rem; border-left:5px solid var(--blue); padding-left:10px; margin:36px 0 16px; }}
   .about {{ background:#fff; border-radius:14px; padding:20px 22px; box-shadow:0 1px 3px rgba(0,0,0,.06); }}
@@ -137,6 +138,7 @@ def render(subtitle, entries):
   <h1>もゆのBRZ若葉ドライブ</h1>
   <p>{esc(subtitle)}</p>
   <a class="go" href="{BLOG_URL}">ブログを読む</a>
+  <a class="go sub" href="/ratings/">楽しかった度一覧</a>
 </header>
 <main>
   <section class="about">
@@ -159,6 +161,7 @@ def render(subtitle, entries):
 <footer>
   <a href="{BLOG_URL}">ブログトップ</a>
   <a href="{BLOG_URL}archive">記事一覧</a>
+  <a href="/ratings/">楽しかった度一覧</a>
   <a href="{BLOG_URL}privacy-policy">プライバシーポリシー・免責事項</a>
   <a href="{BLOG_URL}contact">お問い合わせ</a>
   <p>© もゆのBRZ若葉ドライブ ／ 最終更新 {updated}</p>
